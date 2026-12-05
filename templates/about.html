@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Methodology · AUT-04{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Methodology & Architecture (AUT-04)</h1>
+  <p>
+    <strong>Dataset & Provenance:</strong> Self-driving vehicle telemetry formatted for
+    AUT-04 (Steering Angle versus Velocity), filtered uniquely to <code>trip_id == 'TRIP-01'</code> and comparing
+    <code>Urban_Curve</code> against <code>Highway_Straight</code> driving segments.
+  </p>
+  <p>
+    <strong>Pipeline & Security:</strong> Extends Laboratory Activity 10 using Flask, Flask-SQLAlchemy,
+    Flask-Login, Flask-WTF CSRF protection, and Werkzeug password hashing. Numerical statistics are computed
+    with NumPy (<code>ddof=1</code>) and align directly with the 6–10 page IEEE research paper.
+  </p>
+  <p>
+    <strong>Limitations:</strong> Observed inverse association between speed and steering angle reflects
+    driver/controller behavior within recorded road contexts and does not establish vehicle-dynamics stability
+    limits without lateral acceleration or yaw-rate instrumentation.
+  </p>
+</section>
+{% endblock %}

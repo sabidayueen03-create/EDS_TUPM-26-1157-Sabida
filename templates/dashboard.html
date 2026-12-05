@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Research Dashboard · AUT-04{% endblock %}
+{% block content %}
+<section class="dash-header">
+  <div>
+    <h1>AUT-04 Research Dashboard</h1>
+    <p class="muted">Pillar 7: Autonomous Systems & Robotics · Concept 04: Steering Angle versus Velocity</p>
+  </div>
+  <form method="POST" class="inline-form">
+    {{ run_form.hidden_tag() }}
+    {{ run_form.submit(class="btn-primary") }}
+  </form>
+</section>
+
+{% if pipeline_error %}
+  <div class="alert alert-danger"><strong>Pipeline Error:</strong> {{ pipeline_error }}</div>
+{% elif results %}
+  {% set s = results.summary %}
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Unique Filter</span>
+      <strong>{{ s.unique_filter }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Cleaned Rows</span>
+      <strong>{{ s.final_row_count }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Mean Speed (ddof=1)</span>
+      <strong>{{ s.vehicle_speed_mps.mean }} m/s</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Speed vs |Angle| (r)</span>
+      <strong>{{ s.speed_vs_abs_angle_correlation.pearson_r }}</strong>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Static Visualizations (3 Required)</h2>
+    <p class="muted">
+      All plots are generated from the filtered <code>TRIP-01</code> cleaned telemetry subset. Statistical outliers
+      are flagged via the 1.5×IQR rule and retained for driving-context interpretation rather than treated as sensor failure.
+    </p>
+    <div class="media-grid">
+      <figure>
+        <img src="{{ url_for('serve_static_output', filename=s.static_graphs.scatter) }}" alt="Angle-Speed Scatter" />
+        <figcaption>Inverse relationship between vehicle speed (m/s) and absolute steering angle (deg).</figcaption>
+      </figure>
+      <figure>
+        <img src="{{ url_for('serve_static_output', filename=s.static_graphs.boxplot) }}" alt="Road Condition Boxplot" />
+        <figcaption>Vehicle speed distribution comparing Urban_Curve against Highway_Straight segments.</figcaption>
+      </figure>
+      <figure>
+        <img src="{{ url_for('serve_static_output', filename=s.static_graphs.histogram) }}" alt="Steering Angle Histogram" />
+        <figcaption>Distribution of signed steering angles (deg) across retained TRIP-01 observations.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Playable Data Animations (2 Required)</h2>
+    <div class="anim-stack">
+      <div class="anim-box">
+        <h3>Animation 1: Chronological Driving Segment Progression</h3>
+        <p class="muted">Frame variable: sequential timestamp step; units: deg (steering) and m/s (speed). Use Play/Pause inside the chart.</p>
+        <iframe src="{{ url_for('serve_animation_output', filename=s.animations.segment_anim) }}" width="100%" height="460" loading="lazy"></iframe>
+      </div>
+      <div class="anim-box">
+        <h3>Animation 2: Steering Magnitude vs. Speed Across Observation Frames</h3>
+        <p class="muted">Frame variable: observation frame index; units: m/s vs deg across road conditions.</p>
+        <iframe src="{{ url_for('serve_animation_output', filename=s.animations.condition_anim) }}" width="100%" height="460" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

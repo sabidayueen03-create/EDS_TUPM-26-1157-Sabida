@@ -1,0 +1,112 @@
+{
+  "topic_id": "AUT-04",
+  "pillar": "Autonomous Systems and Robotics (Pillar 7)",
+  "concept": "Steering Angle versus Velocity (Concept 04: P-T)",
+  "unique_filter": "vehicle_id == 'TESLA-2824'",
+  "final_row_count": 381,
+  "steering_angle_deg": {
+    "n": 381,
+    "ddof": 1,
+    "mean": 0.1412,
+    "median": 0.3,
+    "std": 18.1516,
+    "variance": 329.4807,
+    "q25": -1.9,
+    "q75": 2.1,
+    "iqr": 4.0,
+    "min": -88.2,
+    "max": 89.9,
+    "range": 178.1,
+    "skewness": -0.139,
+    "lower_fence": -7.9,
+    "upper_fence": 8.1,
+    "outlier_count": 63
+  },
+  "abs_steering_deg": {
+    "n": 381,
+    "ddof": 1,
+    "mean": 7.2436,
+    "median": 2.0,
+    "std": 16.6401,
+    "variance": 276.8933,
+    "q25": 1.1,
+    "q75": 2.8,
+    "iqr": 1.7,
+    "min": 0.0,
+    "max": 89.9,
+    "range": 89.9,
+    "skewness": 3.5518,
+    "lower_fence": -1.45,
+    "upper_fence": 5.35,
+    "outlier_count": 72
+  },
+  "vehicle_speed_mps": {
+    "n": 381,
+    "ddof": 1,
+    "mean": 14.8287,
+    "median": 13.8889,
+    "std": 8.2195,
+    "variance": 67.5596,
+    "q25": 7.9167,
+    "q75": 21.2222,
+    "iqr": 13.3056,
+    "min": 0.1111,
+    "max": 35.5,
+    "range": 35.3889,
+    "skewness": 0.4262,
+    "lower_fence": -12.0417,
+    "upper_fence": 41.1806,
+    "outlier_count": 0
+  },
+  "speed_vs_abs_angle_correlation": {
+    "n_pairs": 381,
+    "pearson_r": -0.1787,
+    "r_squared": 0.0319
+  },
+  "group_comparison_speed": [
+    {
+      "group": "Autopilot_Engaged",
+      "n": 253,
+      "mean": 14.3278,
+      "median": 13.5278,
+      "std": 7.9761,
+      "iqr": 13.0278
+    },
+    {
+      "group": "Manual_Driving",
+      "n": 128,
+      "mean": 15.8186,
+      "median": 14.8333,
+      "std": 8.627,
+      "iqr": 14.0556
+    }
+  ],
+  "group_comparison_abs_angle": [
+    {
+      "group": "Autopilot_Engaged",
+      "n": 253,
+      "mean": 7.1474,
+      "median": 2.0,
+      "std": 15.8784,
+      "iqr": 1.7
+    },
+    {
+      "group": "Manual_Driving",
+      "n": 128,
+      "mean": 7.4336,
+      "median": 2.1,
+      "std": 18.1154,
+      "iqr": 1.825
+    }
+  ],
+  "static_graphs": {
+    "scatter": "aut04_angle_speed_scatter.png",
+    "boxplot": "aut04_trip_speed_boxplot.png",
+    "histogram": "aut04_steering_dist_hist.png"
+  },
+  "animations": {
+    "segment_anim": "aut04_driving_segment_anim.html",
+    "condition_anim": "aut04_condition_cumul_anim.html"
+  },
+  "processing_time_ms": 380.4
+}

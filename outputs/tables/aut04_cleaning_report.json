@@ -1,0 +1,14 @@
+{
+  "unique_filter": "vehicle_id == 'TESLA-2824'",
+  "initial_rows": 2000,
+  "dropped_invalid_timestamps": 0,
+  "conversion_failures": {
+    "steering_angle_deg": 0,
+    "speed_kmh": 0
+  },
+  "rows_after_filter": 381,
+  "duplicates_removed": 0,
+  "missing_rows_removed": 0,
+  "final_row_count": 381,
+  "cleaning_rule": "Removed exact duplicate telemetry rows, negative speeds, and rows missing steering angle or speed."
+}

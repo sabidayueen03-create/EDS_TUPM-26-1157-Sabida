@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Sign In · AUT-04{% endblock %}
+{% block content %}
+<section class="auth-card anim-pulse-in">
+  <div class="pulse-bar"></div>
+  <h2>Sign In</h2>
+  <p class="muted">Authenticate to view AUT-04 steering-velocity statistics, static plots, and animations.</p>
+  <form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+      {{ form.email.label }}
+      {{ form.email(class="input-field") }}
+      {% for err in form.email.errors %}<small class="error-text">{{ err }}</small>{% endfor %}
+    </div>
+    <div class="form-group">
+      {{ form.password.label }}
+      {{ form.password(class="input-field") }}
+      {% for err in form.password.errors %}<small class="error-text">{{ err }}</small>{% endfor %}
+    </div>
+    {{ form.submit(class="btn-primary full-width") }}
+  </form>
+  <p class="auth-footer">Need an account? <a href="{{ url_for('register') }}">Sign Up</a></p>
+</section>
+{% endblock %}

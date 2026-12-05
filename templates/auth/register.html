@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Sign Up · AUT-04{% endblock %}
+{% block content %}
+<section class="auth-card anim-pulse-in">
+  <div class="pulse-bar"></div>
+  <h2>Create Researcher Account</h2>
+  <p class="muted">Register to access the protected AUT-04 vehicle telemetry workspace.</p>
+  <form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+      {{ form.full_name.label }}
+      {{ form.full_name(class="input-field") }}
+      {% for err in form.full_name.errors %}<small class="error-text">{{ err }}</small>{% endfor %}
+    </div>
+    <div class="form-group">
+      {{ form.email.label }}
+      {{ form.email(class="input-field") }}
+      {% for err in form.email.errors %}<small class="error-text">{{ err }}</small>{% endfor %}
+    </div>
+    <div class="form-group">
+      {{ form.password.label }}
+      {{ form.password(class="input-field") }}
+      {% for err in form.password.errors %}<small class="error-text">{{ err }}</small>{% endfor %}
+      </div>
+    <div class="form-group">
+      {{ form.confirm_password.label }}
+      {{ form.confirm_password(class="input-field") }}
+      {% for err in form.confirm_password.errors %}<small class="error-text">{{ err }}</small>{% endfor %}
+    </div>
+    {{ form.submit(class="btn-primary full-width") }}
+  </form>
+  <p class="auth-footer">Already registered? <a href="{{ url_for('login') }}">Sign In</a></p>
+</section>
+{% endblock %}  

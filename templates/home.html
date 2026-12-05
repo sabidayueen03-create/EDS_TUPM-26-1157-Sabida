@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Home · AUT-04{% endblock %}
+{% block content %}
+<section class="hero-card anim-fade-up">
+  <span class="badge">Topic ID: AUT-04 · Pillar 7 (Autonomous Systems & Robotics)</span>
+  <h1>Steering Angle versus Velocity Across Driving Conditions</h1>
+  <p>
+    <strong>Engineering Problem:</strong> Autonomous and semi-autonomous vehicles must coordinate steering
+    commands with longitudinal velocity across varying road geometries, yet raw CAN-bus and telemetry logs
+    include duplicate timestamps, missing entries, and sharp maneuvering outliers.
+  </p>
+  <p>
+    <strong>Application Purpose:</strong> A protected Flask analytics application extending Laboratory Activity 10
+    with a reproducible NumPy/Pandas pipeline, IQR outlier assessment, three static charts, and two playable
+    driving-segment animations.
+  </p>
+  <div class="actions">
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('dashboard') }}" class="btn-primary">Open Research Dashboard</a>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="btn-primary">Sign In to Workspace</a>
+      <a href="{{ url_for('register') }}" class="btn-secondary">Register Account</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

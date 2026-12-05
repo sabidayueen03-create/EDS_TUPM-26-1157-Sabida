@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Dataset & Statistics · AUT-04{% endblock %}
+{% block content %}
+<h1>Cleaned Dataset, Cleaning Log & Statistical Summary</h1>
+{% if pipeline_error %}
+  <div class="alert alert-danger">{{ pipeline_error }}</div>
+{% elif results %}
+  <section class="panel">
+    <h2>Cleaning & Filter Summary</h2>
+    <ul>
+      <li><strong>Unique Filter:</strong> {{ results.cleaning.unique_filter }}</li>
+      <li><strong>Initial Raw Rows:</strong> {{ results.cleaning.initial_rows }}</li>
+      <li><strong>Invalid Timestamps Dropped:</strong> {{ results.cleaning.dropped_invalid_timestamps }}</li>
+      <li><strong>Duplicate Rows Removed:</strong> {{ results.cleaning.duplicates_removed }}</li>
+      <li><strong>Missing Metric Rows Removed:</strong> {{ results.cleaning.missing_rows_removed }}</li>
+      <li><strong>Final Cleaned Observations:</strong> {{ results.cleaning.final_row_count }}</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Data Cleaning & Audit Summary</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pipeline Audit Stage</th>
+            <th>Record Count</th>
+            <th>Action / Engineering Rule Applied</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Raw CSV Ingestion</td>
+            <td>{{ results.cleaning.initial_rows }}</td>
+            <td>Loaded raw telemetry dataset without modifying original source records.</td>
+          </tr>
+          <tr>
+            <td>2. Vehicle Subset Filter</td>
+            <td>{{ results.cleaning.final_row_count + results.cleaning.dropped_invalid_timestamps + results.cleaning.duplicates_removed + results.cleaning.missing_rows_removed }}</td>
+            <td>Filtered subset using {{ results.cleaning.unique_filter }}.</td>
+          </tr>
+          <tr>
+            <td>3. Integrity & Missing Check</td>
+            <td>{{ results.cleaning.final_row_count }}</td>
+            <td>
+              Dropped {{ results.cleaning.dropped_invalid_timestamps }} invalid timestamps,
+              {{ results.cleaning.duplicates_removed }} duplicates, and
+              {{ results.cleaning.missing_rows_removed }} missing metric rows.
+            </td>
+          </tr>
+          <tr>
+            <td>4. Final Cleaned Subset</td>
+            <td>{{ results.cleaning.final_row_count }}</td>
+            <td>Retained verified telemetry rows (sample ddof=1) for statistical and visual analysis.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Descriptive & Outlier Statistics (Sample ddof=1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>N</th>
+          <th>Mean</th>
+          <th>Median</th>
+          <th>Std Dev</th>
+          <th>Variance</th>
+          <th>IQR</th>
+          <th>Skewness</th>
+          <th>IQR Outliers</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for label, st in [
+          ('Signed Steering Angle (deg)', results.summary.steering_angle_deg),
+          ('Absolute Steering Angle (deg)', results.summary.abs_steering_deg),
+          ('Vehicle Speed (m/s)', results.summary.vehicle_speed_mps)
+        ] %}
+        <tr>
+          <td>{{ label }}</td>
+          <td>{{ st.n }}</td>
+          <td>{{ st.mean }}</td>
+          <td>{{ st.median }}</td>
+          <td>{{ st.std }}</td>
+          <td>{{ st.variance }}</td>
+          <td>{{ st.iqr }}</td>
+          <td>{{ st.skewness }}</td>
+          <td>{{ st.outlier_count }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Group Comparison by Road Condition (Vehicle Speed in m/s)</h2>
+    <table>
+      <thead>
+        <tr><th>Road Condition</th><th>N</th><th>Mean</th><th>Median</th><th>Std Dev</th><th>IQR</th></tr>
+      </thead>
+      <tbody>
+        {% for grp in results.summary.group_comparison_speed %}
+        <tr>
+          <td>{{ grp.group }}</td>
+          <td>{{ grp.n }}</td>
+          <td>{{ grp.mean }}</td>
+          <td>{{ grp.median }}</td>
+          <td>{{ grp.std }}</td>
+          <td>{{ grp.iqr }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Cleaned Data Preview (Top 12 Rows)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp</th><th>Trip ID</th><th>Condition</th><th>Steering (deg)</th><th>|Steering| (deg)</th><th>Speed (m/s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in results.preview_rows %}
+          <tr>
+            <td>{{ row.timestamp }}</td>
+            <td>{{ row.trip_id }}</td>
+            <td>{{ row.road_condition }}</td>
+            <td>{{ row.steering_angle_deg }}</td>
+            <td>{{ row.abs_steering_deg }}</td>
+            <td>{{ row.vehicle_speed_mps }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
